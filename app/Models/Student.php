@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Student extends Model
 {
@@ -30,4 +31,12 @@ class Student extends Model
     /**
      * Khai báo mối quan hệ giữa các models (relation);
      */
+    /** 1 sinh viên (student) học nhiều môn học
+     * và 1 môn có nhiều sinh viên. Quan hệ n-n
+     * sử dụng ->belongsToMany(TenClass::class, 'ten_bang_trung_gian');
+     */
+    public function subjects(): BelongsToMany
+    {
+        return $this->belongsToMany(Subject::class, 'student_subjects');
+    }
 }

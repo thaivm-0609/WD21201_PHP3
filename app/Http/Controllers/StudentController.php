@@ -22,10 +22,15 @@ class StudentController extends Controller
          * get(): lấy toàn bộ bản ghi thỏa mãn câu truy vấn trong bảng
          * count(): đếm số bản ghi 
          * paginate(x): phân trang dữ liệu trả về, mỗi trang có x phần tử
+         * 
+         * sử dụng with để lấy dữ liệu relations 
+         * with('ten_relation'); lấy 1 relation
+         * with(['ten_relation1', 'ten_relation2']); lấy nhiều relations
+         * with('subjects.major') lấy relation bảng subjects và majors
          */
 
-        $students = Student::get(); //lấy toàn bộ dữ liệu từ bảng students
-        
+        $students = Student::with('subjects')->get(); //lấy toàn bộ dữ liệu từ bảng students
+        //dd($students);
         //cú pháp view('file blade', $data)
         return view('students.index', compact('students'));
     }

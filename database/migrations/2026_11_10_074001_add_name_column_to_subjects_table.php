@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('code')->unique();
             $table->integer('status');
             $table->integer('major_id');
+            //$table->foreignId('major_id', 'majors'); //ràng buộc trong CSDL
         });
     }
 
