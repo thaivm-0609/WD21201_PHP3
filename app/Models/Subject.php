@@ -8,6 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Subject extends Model
 {
+    protected $fillable = [
+        'name',
+        'code',
+        'status',
+        'major_id',
+    ];
+
     public function major(): BelongsTo
     {
         return $this->belongsTo(Major::class);

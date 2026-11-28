@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\SubjectController;
 use App\Http\Middleware\CheckAuth;
 use Illuminate\Support\Facades\Route;
 
@@ -18,7 +19,8 @@ Route::get('/', function () {
 // Route::get('/students/create', [StudentController::class, 'create']);
 //khai báo route cho resource controller: tự động map url với các hàm trong controller
 
-Route::resource('/students', StudentController::class); 
+Route::resource('/students', StudentController::class);
+Route::resource('/subjects', SubjectController::class);
 /** 
  * Route::method('/url', TenInvokeController::class); khai báo route cho controller đơn (invokable)
  * Route::match(['get', 'put'], 'url', $callback); có thể dùng method get hoặc put đều được
