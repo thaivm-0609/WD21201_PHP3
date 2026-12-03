@@ -15,6 +15,7 @@ class Subject extends Model
         'major_id',
     ];
 
+    //1 subject thuộc về 1 major
     public function major(): BelongsTo
     {
         return $this->belongsTo(Major::class);

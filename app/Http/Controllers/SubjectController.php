@@ -14,7 +14,9 @@ class SubjectController extends Controller
      */
     public function index()
     {
-        //
+        $subjects = Subject::with('major')->get();
+
+        return view('subjects.index', compact('subjects'));
     }
 
     /**
@@ -56,19 +58,28 @@ class SubjectController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the specified resource. 
      */
-    public function edit(string $id)
+    public function edit(Subject $subject) //sử dụng model binding
     {
-        //
+        $majors = Major::all();
+
+        return view('subjects.edit', compact('subject', 'majors'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Subject $subject)
     {
-        //
+        $subject->fill([
+            'name' => $request->name,
+            'code' => $request->code,
+            'status' => $request->status,
+            'major_id' => $request->major_id,
+        ])->save();
+
+        return redirect(route('subjects.index'));
     }
 
     /**
